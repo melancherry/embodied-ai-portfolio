@@ -11,7 +11,6 @@ This folder intentionally does not contain raw videos, private datasets, model w
 | v4 -> v5 regression screenshot | Shows 0% -> 60% and failure distribution | Remove local paths and operator names |
 | Scene baseline comparison | Shows camera/box drift and 0% result | Mark baseline vs drift clearly |
 | Failure taxonomy chart | Shows four failure modes and percentages | Use generic labels, no private data |
-| PVC cutter test plan diagram | Shows requirement-to-test traceability | Remove customer names and supplier details |
 
 ## Files Not Allowed Here
 
