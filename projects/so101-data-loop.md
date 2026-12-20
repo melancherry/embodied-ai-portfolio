@@ -2,8 +2,8 @@
 
 **Role:** independent project owner  
 **Theme:** teleoperation data -> failure analysis -> targeted DAgger -> retraining -> regression  
-**Public repository:** [your SO-101 repo]  
-**Report:** [SO-101 test report]  
+**Public repository:** [melancherry/so101-data-loop](https://github.com/melancherry/so101-data-loop)  
+**Report:** [SO-101 test report](https://github.com/melancherry/so101-data-loop/blob/main/docs/SO101_test_report.pdf)  
 **Demo:** [60-second rollout video]
 
 ## Project Goal

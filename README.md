@@ -10,7 +10,7 @@ I work on low-cost robot manipulation: imitation learning, failure-driven data s
 
 | Project | Keywords | What I Did | Evidence / Links | Boundary |
 |---|---|---|---|---|
-| [SO-101 Failure-Driven Data Loop](projects/so101-data-loop.md) | ACT, SmolVLA, DAgger, LeRobot, Wilson CI | Built a data-to-deployment loop; three data iterations; 34 targeted demonstrations; regression gate | [Code] [Report] [60s video] | Single task, fixed scene, n=20, non-SOTA |
+| [SO-101 Failure-Driven Data Loop](projects/so101-data-loop.md) | ACT, SmolVLA, DAgger, LeRobot, Wilson CI | Built a data-to-deployment loop; three data iterations; 34 targeted demonstrations; regression gate | [Code](https://github.com/melancherry/so101-data-loop) [Report](https://github.com/melancherry/so101-data-loop/blob/main/docs/SO101_test_report.pdf) [60s video] | Single task, fixed scene, n=20, non-SOTA |
 
 ## Core Positioning
 
