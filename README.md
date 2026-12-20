@@ -1,6 +1,6 @@
 # Embodied AI / Robot Learning Portfolio
 
-**GitHub:** [your-github]  
+**GitHub:** [melancherry](https://github.com/melancherry)  
 **Demo video:** [60-second demo]  
 **Target roles:** Embodied AI Algorithm Engineer / Robot Learning Engineer
 
@@ -45,5 +45,5 @@ I work on low-cost robot manipulation: imitation learning, failure-driven data s
 
 ## Contact
 
-- GitHub: [your-github]
+- GitHub: [melancherry](https://github.com/melancherry)
 - Email: [your-email]
