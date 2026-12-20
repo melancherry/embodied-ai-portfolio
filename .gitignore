@@ -1,0 +1,26 @@
+# Local evidence and private materials
+assets/private/
+assets/raw/
+data/
+datasets/
+models/
+checkpoints/
+videos/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.zip
+*.7z
+*.rar
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
