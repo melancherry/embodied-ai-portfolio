@@ -11,7 +11,7 @@ I work on robot learning: imitation learning and data efficiency for manipulatio
 | Project | Keywords | What I Did | Evidence / Links | Boundary |
 |---|---|---|---|---|
 | [SO-101 Failure-Driven Data Loop](projects/so101-data-loop.md) | ACT, SmolVLA, DAgger, LeRobot, Wilson CI | Built a data-to-deployment loop; three data iterations; 34 targeted demonstrations; regression gate | [Code](https://github.com/melancherry/so101-data-loop) [Report](https://github.com/melancherry/so101-data-loop/blob/main/docs/SO101_test_report.pdf) [60s video] | Single task, fixed scene, n=20, non-SOTA |
-| [GO2 Adaptive Locomotion](projects/go2-adaptive-control.md) | PPO, RSL-RL, teacher-student distillation, terrain curriculum, symmetry, Isaac Sim, MuJoCo sim2sim | Built GO2 rough-terrain environment, custom AER reward manager, energy / foot-slip / smoothness rewards, velocity curriculum, PPO and distillation configs | [Code](https://gitee.com/cocoknow/yushugo2jiqigouaeradaptive) | Simulation prototype; training curves, videos, ONNX and sim2sim artifacts not yet published |
+| [GO2 Adaptive Locomotion](projects/go2-adaptive-control.md) | PPO, RSL-RL, teacher-student distillation, terrain curriculum, symmetry, Isaac Sim, MuJoCo sim2sim | Built GO2 rough-terrain environment, custom AER reward manager, energy / foot-slip / smoothness rewards, velocity curriculum, PPO and distillation configs | [Code](https://github.com/melancherry/go2-adaptive-locomotion) | Simulation prototype; training curves, videos, ONNX and sim2sim artifacts not yet published |
 
 ## Core Positioning
 

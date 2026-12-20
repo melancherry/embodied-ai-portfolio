@@ -2,7 +2,8 @@
 
 **Role:** independent project owner  
 **Theme:** PPO -> teacher-student distillation -> terrain curriculum -> sim-to-sim  
-**Public repository:** [cocoknow/yushugo2jiqigouaeradaptive](https://gitee.com/cocoknow/yushugo2jiqigouaeradaptive)  
+**Public repository:** [melancherry/go2-adaptive-locomotion](https://github.com/melancherry/go2-adaptive-locomotion)  
+**Source (Gitee):** [cocoknow/yushugo2jiqigouaeradaptive](https://gitee.com/cocoknow/yushugo2jiqigouaeradaptive)  
 **Project name:** Unitree GO2 - AERadaptive
 
 ## Project Goal
