@@ -4,7 +4,9 @@
 **Theme:** teleoperation data -> failure analysis -> targeted DAgger -> retraining -> regression  
 **Public repository:** [melancherry/so101-data-loop](https://github.com/melancherry/so101-data-loop)  
 **Report:** [SO-101 test report](https://github.com/melancherry/so101-data-loop/blob/main/docs/SO101_test_report.pdf)  
-**Demo:** [60-second rollout video]
+**Demo:** [v5 successful rollout](https://github.com/melancherry/so101-data-loop/blob/main/docs/media/v5_grasp_success_20261220.mp4)
+
+![SO-101 v5 real-robot grasp and place](../assets/so101_grasp.gif)
 
 ## Project Goal
 
@@ -56,7 +58,7 @@ teleoperation demonstrations
 - **Failure modes:** grasp miss ~25%, drop during transport ~25%, placement offset ~30%, timeout ~20%.
 - **Scene sensitivity:** moving the camera forward by about 30% changed success from 60% to 0% (n=20).
 - **Model comparison:** ACT 51.6M / 28 ms; SmolVLA fine-tuned route 450M / 209 ms, used as a low-cost hardware comparison.
-- **Evidence:** [report], [regression report], [dataset statistics], [rollout video], [code].
+- **Evidence:** [report](https://github.com/melancherry/so101-data-loop/blob/main/docs/SO101_test_report.pdf), [regression report](https://github.com/melancherry/so101-data-loop/blob/main/docs/regression_v4_to_v5.md), [dataset statistics](https://github.com/melancherry/so101-data-loop/blob/main/docs/experiment-log.md), [rollout video](https://github.com/melancherry/so101-data-loop/blob/main/docs/media/v5_grasp_success_20261220.mp4), [code](https://github.com/melancherry/so101-data-loop).
 
 ## Boundary Statement
 
