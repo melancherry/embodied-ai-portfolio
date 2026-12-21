@@ -3,6 +3,8 @@
 **Role:** independent project owner  
 **Theme:** teleoperation data -> failure analysis -> targeted DAgger -> retraining -> regression  
 **Public repository:** [melancherry/so101-data-loop](https://github.com/melancherry/so101-data-loop)  
+**Dataset:** [Triz1/so101_v5](https://huggingface.co/datasets/Triz1/so101_v5) — 121 full episodes + 61 short DAgger segments  
+**Model:** [Triz1/act_so101_v5](https://huggingface.co/Triz1/act_so101_v5)  
 **Report:** [SO-101 test report](https://github.com/melancherry/so101-data-loop/blob/main/docs/SO101_test_report.pdf)  
 **Demo:** [v5 successful rollout](https://github.com/melancherry/so101-data-loop/blob/main/docs/media/v5_grasp_success_20261220.mp4)
 
@@ -30,9 +32,9 @@ teleoperation demonstrations
 ## My Contributions
 
 - Built an SO-101 follower/leader teleoperation and real-robot deployment pipeline on LeRobot 0.7.0.
-- Collected and organized a dataset of **182 episodes / 88,126 frames**, 30 fps, with two camera views.
+- Collected and organized **121 full episodes + 61 short DAgger correction segments** (182 records / 88,126 frames), 30 fps, with two camera views.
 - Trained an **ACT** policy (51.6M parameters, chunk size 100) and kept a SmolVLA fine-tuned route as a comparison.
-- Designed a three-step data iteration: v3 baseline -> v4 +28 random DAgger corrections -> v5 +34 targeted corrections.
+- Designed a three-step data iteration: v3 baseline -> v4 +28 random DAgger segments -> v5 +34 targeted corrections (1 full + 33 short segments).
 - Built an evaluation protocol with n=20, 25 s per run, fixed scene baseline, recorded rollouts, Wilson 95% confidence interval, and failure taxonomy.
 - Built `safe_deploy`: joint limits, 12-degree single-step limit, NaN checks, scene alignment check, and by-path camera mapping.
 - Built a regression gate between policy versions: scene fingerprint comparison, success-rate change, and failure-distribution change.
@@ -43,7 +45,7 @@ teleoperation demonstrations
 
 | Item | Value |
 |---|---|
-| Dataset | 182 episodes / 88,126 frames, 30 fps, two views |
+| Dataset | 121 full episodes + 61 short DAgger segments; 182 records / 88,126 frames; 30 fps; two views |
 | Policy | ACT, 51.6M parameters, chunk size 100, n_action_steps 100 |
 | Framework | LeRobot 0.7.0 |
 | Training | batch 4 x gradient accumulation 8, lr 1e-5, 12,000-step warm start |
@@ -58,7 +60,7 @@ teleoperation demonstrations
 - **Failure modes:** grasp miss ~25%, drop during transport ~25%, placement offset ~30%, timeout ~20%.
 - **Scene sensitivity:** moving the camera forward by about 30% changed success from 60% to 0% (n=20).
 - **Model comparison:** ACT 51.6M / 28 ms; SmolVLA fine-tuned route 450M / 209 ms, used as a low-cost hardware comparison.
-- **Evidence:** [report](https://github.com/melancherry/so101-data-loop/blob/main/docs/SO101_test_report.pdf), [regression report](https://github.com/melancherry/so101-data-loop/blob/main/docs/regression_v4_to_v5.md), [dataset statistics](https://github.com/melancherry/so101-data-loop/blob/main/docs/experiment-log.md), [rollout video](https://github.com/melancherry/so101-data-loop/blob/main/docs/media/v5_grasp_success_20261220.mp4), [code](https://github.com/melancherry/so101-data-loop).
+- **Evidence:** [report](https://github.com/melancherry/so101-data-loop/blob/main/docs/SO101_test_report.pdf), [regression report](https://github.com/melancherry/so101-data-loop/blob/main/docs/regression_v4_to_v5.md), [dataset composition](https://github.com/melancherry/so101-data-loop/blob/main/docs/dataset-composition.md), [dataset](https://huggingface.co/datasets/Triz1/so101_v5), [model](https://huggingface.co/Triz1/act_so101_v5), [rollout video](https://github.com/melancherry/so101-data-loop/blob/main/docs/media/v5_grasp_success_20261220.mp4), [code](https://github.com/melancherry/so101-data-loop).
 
 ## Boundary Statement
 
@@ -68,7 +70,7 @@ teleoperation demonstrations
 - Success was judged by operator visual inspection; automatic success detection was unreliable in this scene (D8).
 - The robot required manual object reset between trials.
 - This is **not production deployment** and **not SOTA**. It does not claim imitation learning is universally better than traditional control.
-- Private datasets, model weights, and internal project files are not included in this public portfolio.
+- Raw datasets, model weights, and training outputs are not stored in this repository; they are hosted on Hugging Face as `Triz1/so101_v5` and `Triz1/act_so101_v5`. Internal project files are not included.
 
 ## Next Experiments
 
