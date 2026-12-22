@@ -5,8 +5,9 @@
 **Public repository:** [melancherry/go2-adaptive-locomotion](https://github.com/melancherry/go2-adaptive-locomotion)  
 **Source (Gitee):** [cocoknow/yushugo2jiqigouaeradaptive](https://gitee.com/cocoknow/yushugo2jiqigouaeradaptive)  
 **Report:** [results/README.md](https://github.com/melancherry/go2-adaptive-locomotion/blob/main/results/README.md)  
-**Demo:** [go2_rough_demo.mp4](https://github.com/melancherry/go2-adaptive-locomotion/blob/main/results/go2_rough_demo.mp4) — official pretrained checkpoint, not a policy trained in this repository  
+**Demo:** [go2_rough_demo.mp4](https://github.com/melancherry/go2-adaptive-locomotion/blob/main/results/go2_rough_demo.mp4) — final student policy video after 15 training runs  
 **Roadmap:** [docs/roadmap.md](https://github.com/melancherry/go2-adaptive-locomotion/blob/main/docs/roadmap.md)  
+**Training history:** [docs/training-history.md](https://github.com/melancherry/go2-adaptive-locomotion/blob/main/docs/training-history.md)  
 **Project name:** Unitree GO2 - AERadaptive
 
 ## Project Goal
@@ -41,9 +42,9 @@ rough-terrain scenes
 
 | Route | Why It Matters | Current Status |
 |---|---|---|
-| PPO teacher | Learns rough-terrain locomotion with privileged observations | Config present; an 80-iteration smoke test is in the repository |
-| Teacher-student distillation | Transfers the teacher into a proprioception-only student | Config present; `go2_demo_velocity.py` is missing |
-| Student PPO fine-tuning | Adapts the distilled student with PPO rewards | Config present; not registered or validated yet |
+| PPO teacher | Learns rough-terrain locomotion with privileged observations | Project record: 15 independent PPO runs; early runs cover flat gait and curriculum |
+| Teacher-student distillation | Transfers the teacher into a proprioception-only student | Project record: run in rounds 12–15; `go2_demo_velocity.py` is missing from the public snapshot |
+| Student PPO fine-tuning | Adapts the distilled student with PPO rewards | Project record: final student policy is used for the demo |
 
 ## Code Map
 
@@ -65,20 +66,20 @@ rough-terrain scenes
 | Robot | Unitree GO2 |
 | Simulator | Isaac Lab / Isaac Sim |
 | Terrain | Rough-terrain generator, max initial terrain level 5 |
-| Parallel environments | 64 |
+| Parallel environments | 1,000 |
 | Simulation step | 0.005 s, decimation 4, episode length 30 s |
 | RL algorithm | PPO via RSL-RL |
-| PPO budget | 50,000 iterations, 24 steps per environment |
+| PPO budget | 15 independent runs, about 2,000 iterations each, 1,000 environments |
 | Policy network | Actor/critic MLP [512, 256, 128] |
-| Distillation | Privileged teacher -> recurrent proprioception-only student, 3,000 iterations |
-| Student fine-tuning | PPO fine-tuning, 1,000 iterations |
+| Distillation | Privileged teacher -> recurrent proprioception-only student (rounds 12–15) |
+| Student fine-tuning | PPO fine-tuning (rounds 12–15); final student is used for the demo |
 | Symmetry | Left-right mirrored observations and actions |
 | Rewards | Velocity tracking, feet air time, energy efficiency, foot slip, action smoothness, collision, joint limits |
 | Deployment path | ONNX export and MuJoCo sim-to-sim validation (described in the resume; artifacts not yet in the public repository) |
 
 ## Evaluation and Evidence
 
-The repository now includes implementation evidence, an 80-iteration PPO smoke test, and a 10-second official-checkpoint demo video.
+The repository includes implementation evidence, a 15-run training record, a 10-second student-policy demo video, and an early 80-iteration PPO smoke test.
 
 | Evidence | Status |
 |---|---|
@@ -89,23 +90,23 @@ The repository now includes implementation evidence, an 80-iteration PPO smoke t
 | Symmetry augmentation | In repository |
 | PPO, distillation, and student fine-tuning configs | In repository |
 | 80-iteration PPO smoke test | In repository: `results/loss_curve.png`, `results/train_losses.csv` |
-| Full training curves and reward breakdown | Not in public repository |
+| 15-run training record | In repository: `docs/training-history.md`; per-run logs not public |
 | Checkpoints trained in this repository | Not in public repository |
 | ONNX export | Not in public repository |
 | MuJoCo sim-to-sim scripts and results | Not in public repository |
-| Terrain traversal video | In repository: 10 s official-checkpoint demo; 0 falls, 3.57 m forward |
-| Trained policy video | Not in public repository |
+| Terrain traversal video | In repository: 10 s final student-policy demo; 0 falls, 3.57 m forward |
+| Trained policy video | In repository: `results/go2_rough_demo.mp4` |
 
-The 80-iteration smoke test reduced value and surrogate loss but ended with `success_rate = 0`; episodes terminated through `base_contact`. The demo video uses the Isaac Lab official `Isaac-Velocity-Rough-UnitreeGo2` checkpoint, with action scale 0.25, observation noise disabled, and a forward command of 0.4–0.5 m/s. It validates the environment and reward integration, not a policy trained here.
+The 80-iteration smoke test reduced value and surrogate loss but ended with `success_rate = 0`; episodes terminated through `base_contact`. The demo video is the final student policy after the 15-run training record. Per-run logs and the final checkpoint are not yet published.
 
-The resume describes teacher-student distillation, terrain curriculum, ONNX export, and Stackforce MuJoCo sim-to-sim validation. Those remain roadmap items until the missing environment file and training artifacts are recovered or reproduced.
+Teacher-student distillation and the 15-run training history are documented in the project record. ONNX export, MuJoCo sim-to-sim validation, and per-run training artifacts remain to be recovered or reproduced.
 
 ## Boundary Statement
 
 - This is a **simulation-only** project. There is no claim of real GO2 deployment.
 - The published loss curve is an **80-iteration PPO smoke test**, not a completed training run; `success_rate = 0` in that run.
-- The published video uses the **Isaac Lab official pretrained checkpoint**, not a policy trained in this repository.
-- There are no published self-trained checkpoints, full training curves, success rates, or sim-to-sim metrics.
+- The published video shows the **final student policy**; per-run training logs and the final checkpoint are not yet public.
+- The 15-run record is documented, but per-run logs, final checkpoint, full training curves, success rates, and sim-to-sim metrics are not yet public.
 - The project is **not a benchmark submission** and does not claim SOTA.
 - The public code implements rough-terrain generation and a velocity-command curriculum; a separate terrain-level curriculum described in the resume is not clearly present in the repository.
 - `unitree_go2_env_cfg.py` was an unused Isaac Lab cartpole template and was removed during migration; the active GO2 configuration is `go2_demo.py`.
@@ -113,7 +114,7 @@ The resume describes teacher-student distillation, terrain curriculum, ONNX expo
 
 ## Next Experiments
 
-- Run PPO for 1k, 5k, and 50k iterations; publish reward, success, and termination curves.
+- Recover and publish per-run logs, final student checkpoint, and the 15-run reward/termination curves.
 - Train a policy in this repository and record a video of that checkpoint.
 - Recover or recreate `go2_demo_velocity.py`; run teacher-student distillation and student fine-tuning.
 - Export the distilled student to ONNX and publish the MuJoCo sim-to-sim scripts and metrics.
@@ -127,5 +128,5 @@ The resume describes teacher-student distillation, terrain curriculum, ONNX expo
 - How the velocity curriculum expands the command range only when tracking is reliable.
 - How the AER reward manager balances positive task rewards and negative terms.
 - Which parts are environment code, which are smoke-test evidence, and which are trained-policy evidence.
-- Why the current video is an official-checkpoint demo rather than a self-trained result.
+- Why the final policy is the student, and what remains to make the 15-run training reproducible.
 - What would be required before claiming sim-to-real success on a real GO2.
